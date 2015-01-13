@@ -672,7 +672,7 @@ Once you've successfully booted your new Wren installation, you will be greeted 
 
 3. Congratulations! You're now running on your new Wren installation!
 
-## Use your Wren installation
+## Use Your New Wren Installation!
 
 Now that you have Wren up and running, you can use Linux as you normally would, but there's one key difference. Anything you do or save will disappear when the machine is shut down or restarted. That's because everything you do is only stored to RAM unless you ask it to be copied to disk.
 
