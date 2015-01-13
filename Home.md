@@ -1,1 +1,1 @@
-Welcome to the wren wiki!
+Jump to the [[Wren Installation Guide|Installation Guide]]
