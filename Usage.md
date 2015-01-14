@@ -40,13 +40,15 @@ In a running Wren instance, the utility scripts are accessible in the `/etc/wren
 
   It is recommended you use this script to disable the *root* account when administrative account modifications are complete.
 
-* **/etc/wren/tools/rename-user.sh** - This script can be used to rename a user on the machine. This is particularly useful for a Wren installation, as a generic user name is typically used for Wren *root* image creation.
+* **/etc/wren/tools/rename-user.sh** - This script can be used to rename a user on the machine. The user's home directory is also updated to match the new username. This is particularly useful for a Wren installation, as a generic user name is typically used for Wren *root* image creation.
 
   This command must be run with root permissions.
 
-  The required (and only accepted) arguments are the old user name and a new user name.
+  The required (and only accepted) arguments are the old username and a new username.
 
-  **Note:** If you are renaming the only administrative user account on the machine, it's preferable to enable the root account (see `enable-root.sh` above), log out of the administrative user, log into the *root* account, perform the rename, log out of the root account, log back in as the administrative user, and disable root (see `disable-root.sh` above).
+  **Note:** Only the username is updated. If you want to update the user's "full name" (which is displayed on Ubuntu's graphical login screen), you also need to run the *chfn* command as follows: `chfn -f "new full name" username`
+
+  **Note:** If you are renaming the only administrative user account on the machine, you should enable the root account (see `enable-root.sh` above), log out of the administrative user, log into the *root* account, perform the rename, log out of the root account, log back in as the administrative user, and disable root (see `disable-root.sh` above).
 
 ## Grub Options
 
