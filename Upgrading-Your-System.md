@@ -1,5 +1,3 @@
-# Wren - Upgrading Your System
-
 While it's not a daily operation, occasionally you'll want to upgrade your Ubuntu installation's kernel and associated packages. Normally this is a simple operation handled via `apt` and a system reboot. However, because Wren uses compressed images during the boot process, a separate copy of the *kernel* and *initramfs* images need to be stored separately. It is these copies that are referenced in Grub's configuration file and used to initiate the boot sequence.
 
 This guide will briefly cover the process of performing a package-based system and kernel upgrade, including how to manually copy and update the necessary configurations.
