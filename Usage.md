@@ -1,5 +1,3 @@
-# Wren - Usage
-
 Most of Wren's functionality occurs before the operating system (OS) has fully booted. But there are are few utility scripts you'll need to handle in-memory data and to write that data back to disk when you want to save your progress. Additionally, Wren comes with a few more utility scripts designed to make some common tasks easier.
 
 Before you start handling data within the OS, you might also want to consider how that memory is going to be used to begin with. You should know how to use Wren's boot options from the Grub boot loader to fully take advantage of Wren's startup features.
