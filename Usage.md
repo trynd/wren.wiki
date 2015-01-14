@@ -132,7 +132,7 @@ The remaining standard selectable boot options on a new Wren installation are "W
 
   Wren's unmount feature is particularly useful if you need to boot up more than one machine in quick succession. It has the same caveats as the `wren-to-ram` option, and one additional caveat. You should not use the `wren-unmount` option with the `wren-swap` option if the WREN and SWAP partitions are on the same device. If you do, you could hang the system when the swap partition disappears.
 
-### Additional Grub Wren options
+### Additional Grub options
 
 The following options are less commonly used, but you should know they exist if you decide to experiment with further developing the Wren project.
 
