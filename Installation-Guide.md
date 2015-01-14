@@ -1,5 +1,3 @@
-# Wren - Installation Guide
-
 ## Introduction
 
 Wren performs most of its functionality during the boot process, so it requires Grub bootloader entries and associated options to configure each boot sequence. As such, Wren is generally expected to reside on its own dedicated (usually portable) media device.
