@@ -8,15 +8,23 @@ Before you start handling data within the OS, you might also want to consider ho
 
 In a running Wren instance, the utility scripts are accessible in the `/etc/wren` and `/etc/wren/tools` directories.
 
-* **/etc/wren/save.sh** - This script lies at the core of Wren's save functionality. As it is capable of copying files from anywhere on the system, root permissions are required to run this script (use `sudo`).
+* **/etc/wren/save.sh** - This script lies at the core of Wren's save functionality. It copies changed files across the entire file system, so root permissions are required to run this script (use `sudo`).
 
-  By default, the `save.sh` script will use the save file used during the boot sequence. If none was specified it falls back to the platform default location, which simple uses the save name "save".
+  By default, the `save.sh` script will try to use the same save file used during the boot sequence. If none was specified it falls back to the platform default location, which simply uses the save name "save".
 
   It accepts a file name to use as a save image. A new file instance will be created if it doesn't already exist.
 
-  A more common way to use `save.sh` is by passing a save name with the `-s` option.
+  A more common and convenient way to use `save.sh` is to pass a save name with the `-s` option.
 
   Run `sudo /etc/wren/save.sh -h` for more details.
+
+* **/etc/wren/increase-save-size.sh** - This script increases the current active save data storage (RAM-based logical volume) capacity by the "LVM save size increment" value as defined in `boot/conf/platform.conf` on the bootable Wren partition.
+
+  The default LVM save size increment is **1 GiB**.
+
+  **Note:** This only increases the alloted space in memory to hold active save data. It does not affect the size of stored save images (those are automatically calculated).
+
+  **Warning:** Always ensure that there is enough available RAM before using this command (try using the commands `free -m` and `du -h`). It is *very* easy to accidentally increase your active save capacity to more RAM than is actually available on the system without immediately noticing there's a problem. This is because *sparse* files are used to create the in-memory storage, so the alloted memory isn't actually used until you fill it with files. This is a quick way to crash or hang the running OS, so it is recommended to only increase the save size when it becomes necessary.
 
 * **/etc/wren/update-grub.sh** - The purpose of this script is to write a new `grub.cfg` file to replace the one in `boot/grub/` on the Wren partition when the system is updated — for example when a new save is created, additional drivers are installed, or the kernel is updated.
 
