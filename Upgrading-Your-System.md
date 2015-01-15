@@ -61,7 +61,7 @@ sudo cp /boot/initrd.img-3.13.0-32-generic /mnt/wren/00-device/boot/save/testuse
 
 **Note:** If you haven't already updated your Grub configuration file to include an entry for your save image, you can do so with Wren's `update-grub.sh` script. See [[Wren's Usage Guide|Usage]] for more details on how to use `update-grub.sh`.
 
-At the time of this writing, the `update-grub.sh` script isn't yet smart enough to pick up on new *initramfs* images in a save directory, so you'll have to manually update your Wren partition's Grub configuration (`boot/grub/grub.cfg`) with a path to the new *initramfs* image on the "initrd" line as follows:
+**Bug:** (See [issue #1](https://github.com/trynd/wren/issues/1)) At the time of this writing, the `update-grub.sh` script isn't yet smart enough to pick up on new *initramfs* images in a save directory unless there's also a matching kernel image present, so you'll have to manually update your Wren partition's Grub configuration (`boot/grub/grub.cfg`) with a path to the new *initramfs* image on the "initrd" line as follows:
 
 ```
 menuentry "Wren (Load Save: testuser)" {
@@ -110,18 +110,9 @@ sudo cp /boot/vmlinuz-3.13.0-44-generic /mnt/wren/00-device/boot/save/testuser/
 sudo cp /boot/initrd.img-3.13.0-44-generic /mnt/wren/00-device/boot/save/testuser/
 ```
 
-**Note:** If you haven't already updated your Grub configuration file to include an entry for your save image, you can do so with Wren's `update-grub.sh` script. See [[Wren's Usage Guide|Usage]] for more details on how to use `update-grub.sh`.
+At this point you should update your Grub configuration file to include an entry for your save image with the updated images. You can do so with Wren's `update-grub.sh` script. See [[Wren's Usage Guide|Usage]] for more details on how to use `update-grub.sh`.
 
-At the time of this writing, the `update-grub.sh` script isn't yet smart enough to pick up on new *kernel* or *initramfs* images in a save directory, so you'll have to manually update your Wren partition's Grub configuration (`boot/grub/grub.cfg`) with paths to the newly copied *kernel* image (on the "linux" line) and the newly copied *initramfs* image (on the "initrd" line), like so:
-
-```
-menuentry "Wren (Load Save: testuser)" {
-    linux /boot/save/testuser/vmlinuz-3.13.0-44-generic root=LABEL=WREN wren-save=testuser
-    initrd /boot/save/testuser/initrd.img-3.13.0-44-generic
-}
-```
-
-If you would like to retain boot access to the old kernel in case something goes wrong, you can create a secondary Grub configuration entry for the old kernel as in the example below (this example assumes you had a previous *initramfs* image in your save directory):
+If you would like to retain boot access to the old kernel in case something goes wrong, you can create a secondary Grub configuration entry for the old kernel image as in the example below (this example assumes you had a previous *initramfs* image in your save directory):
 
 ```
 menuentry "Wren (Load Save: testuser - Kernel: 3.13.0-32-generic)" {
