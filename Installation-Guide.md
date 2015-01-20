@@ -25,7 +25,7 @@ To keep things simple, this installation guide will assume Wren is being install
 1. Stick with the 32-bit version of Ubuntu.
   * Has the greatest system and software compatability.
   * Runs better on older machines than the 64-bit edition.
-  * The 32-bit edition assumes MBR boot loader installation (instead of UEFI).
+  * The 32-bit edition assumes MBR (legacy BIOS) boot loader installation (instead of GPT/UEFI).
   * This installation guide assumes the 32-bit installer.
 
 2. If at all possible, use a virtual machine and virtual hard drives (VirtualBox, VMWare, etc.)
