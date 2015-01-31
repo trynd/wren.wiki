@@ -681,4 +681,6 @@ To save your data for later use you will need to write files to your STORAGE par
 
 For further usage details, see the [[Usage]] page in the wiki.
 
+## Wren GUI
+
 For an interactive GUI (graphical user interface) to monitor and maintain your Wren installation, check out the [Wren GUI](https://github.com/trynd/wren-gui) project.
