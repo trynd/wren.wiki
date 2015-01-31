@@ -469,7 +469,8 @@ Creating a compressed image is as simple as telling `mksquashfs` which device to
   * If you have been following along with this guide, it is probably currently mounted at `/mnt/USB`. If not, mount your Wren partition.
   * For this step we will assume your Wren partition is mounted at `/mnt/USB`.
   * We will also assume your Wren partition has had Grub installed to it, and so it should contain a directory named "boot".
-  * `sudo mkdir /mnt/USB/boot/images`
+  * Run the following command to create the images directory:
+    * `sudo mkdir /mnt/USB/boot/images`
 
 3. Create the compressed image from the mounted pristine installation path, `/mnt/ROOT`, to a new file named `root.sfs`.
   * `sudo mksquashfs /mnt/ROOT /mnt/USB/boot/images/root.sfs -comp gzip`
