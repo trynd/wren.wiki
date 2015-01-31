@@ -651,13 +651,13 @@ The symbolic links aren't strictly required. You could have renamed the files in
 
 ### STEP 9 - Boot Wren
 
-If you've followed the guide to this point you should now have a fully bootable WREN DISK.
+If you've followed the guide to this point you should now have a fully bootable WREN DISK. Congratulations!
 
-If you built to an external USB device and your build machine is USB bootable then you may be able to just restart your machine and boot up Wren.
+**SHUT DOWN THE MACHINE.**
 
-If you are using a physical build machine and you used two physical hard disks for this guide, then you will want to unplug the temporary ROOT DISK and ensure that your WREN DISK is in plugged in to function as the primary master drive.
-
-If you are using a virtual machine, just remove the ROOT DISK's virtual drive from the virtual SATA controller.
+* If you built to an external USB device and your build machine is USB bootable then you may be able to just restart your machine and boot up Wren.
+* If you are using a physical build machine and you used two physical hard disks for this guide, then you will want to unplug the temporary ROOT DISK and ensure that your WREN DISK is in plugged in to function as the primary master drive.
+* **Virtualization:** If you are using a virtual machine, just remove the ROOT DISK's virtual drive from the virtual SATA controller.
 
 Once you've successfully booted your new Wren installation, you will be greeted with the Grub boot loader and a set of boot options corresponding to the Grub configuration file you copied to your Wren partition earlier. Once you reach this screen you can continue.
 
