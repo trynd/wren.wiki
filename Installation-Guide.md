@@ -659,6 +659,8 @@ If you've followed the guide to this point you should now have a fully bootable 
 * If you are using a physical build machine and you used two physical hard disks for this guide, then you will want to unplug the temporary ROOT DISK and ensure that your WREN DISK is in plugged in to function as the primary master drive.
 * **Virtualization:** If you are using a virtual machine, just remove the ROOT DISK's virtual drive from the virtual SATA controller.
 
+**TURN ON THE MACHINE.**
+
 Once you've successfully booted your new Wren installation, you will be greeted with the Grub boot loader and a set of boot options corresponding to the Grub configuration file you copied to your Wren partition earlier. Once you reach this screen you can continue.
 
 **Note:** You will only have 10 seconds before Grub boots the default configuration, *Wren (New)*. You can use the down arrow key if you would like to boot using another option set, but for the initial boot we're just going to use the default.
