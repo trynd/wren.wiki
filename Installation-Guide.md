@@ -655,7 +655,7 @@ If you've followed the guide to this point you should now have a fully bootable 
 
 **SHUT DOWN THE MACHINE.**
 
-* If you built to an external USB device and your build machine is USB bootable then you may be able to just restart your machine and boot up Wren.
+* If you built to an external USB device and your build machine is USB bootable then you may be able to just restart your machine to boot up Wren. How you boot from USB may depend on your computer's startup configuration.
 * If you are using a physical build machine and you used two physical hard disks for this guide, then you will want to unplug the temporary ROOT DISK and ensure that your WREN DISK is in plugged in to function as the primary master drive.
 * **Virtualization:** If you are using a virtual machine, just remove the ROOT DISK's virtual drive from the virtual SATA controller.
 
