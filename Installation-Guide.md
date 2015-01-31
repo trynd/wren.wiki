@@ -680,3 +680,5 @@ Now that you have Wren up and running, you can use Linux as you normally would, 
 To save your data for later use you will need to write files to your STORAGE partition (if you created one), which should be readable on any modern operating system, or use Wren's save script to create a save image.
 
 For further usage details, see the [[Usage]] page in the wiki.
+
+For an interactive GUI (graphical user interface) to monitor and maintain your Wren installation, check out the [Wren GUI](https://github.com/trynd/wren-gui) project.
