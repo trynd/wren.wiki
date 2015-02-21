@@ -579,8 +579,8 @@ For the sake of this guide, we will assume you're using the same distribution as
 2. Update your Ubuntu package list.
   * `sudo apt-get update`
 
-3. Download Wren's required packages. You can find them listed at the bottom of the `setlist` file in the Wren source directory, but for quick reference here, they are `squashfs-tools`, `watershed`, and `lvm2`. Download them with the following command.
-  * `sudo apt-get download squashfs-tools watershed lvm2`
+3. Download Wren's required packages. You can find them listed at the bottom of the `setlist` file in the Wren source directory, but for quick reference here, they are `squashfs-tools` and `btrfs-tools`. Download them with the following command.
+  * `sudo apt-get download squashfs-tools btrfs-tools`
 
 #### Prepare the Build Machine
 
@@ -626,19 +626,19 @@ You should still have a terminal session open from the previous steps. If not, o
 
 Assuming you followed the build steps above you should have three (3) image files in a "build" child directory of your current directory. These images need to join the *root* image in the `boot/images` directory on your Wren partition. The following assumes you are in the Wren source directory and you mounted your Wren partition at `/mnt/WREN`.
 
-Additionally, you'll need to provide Grub and Wren configuration files to tell Grub where the images are located and let Wren know what to do with them. That process is easy enough, as sample files are provided with the Wren source in the "conf" directory.
+Additionally, you'll need to provide Grub and Wren configuration files to tell Grub where the images are located and let Wren know what to do with them. That process is easy enough, as sample files are provided with the Wren source in the "copy/grub" and "copy/etc" directories.
 
 1. Copy the images from the build directory to your Wren partition.
   * `sudo cp build/* /mnt/WREN/boot/images/`
 
 2. Copy the sample Grub configuration file to your Wren partition.
-  * `sudo cp conf/grub.cfg /mnt/WREN/boot/grub/`
+  * `sudo cp copy/grub/grub.cfg /mnt/WREN/boot/grub/`
 
 3. Make a directory to store the Wren configuration files on the Wren partition.
   * `sudo mkdir /mnt/WREN/boot/conf`
 
 4. Copy the Wren configuration files to the Wren partition.
-  * `sudo cp conf/*.conf /mnt/WREN/boot/conf/`
+  * `sudo cp copy/etc/*.conf /mnt/WREN/boot/conf/`
 
 5. Change to the Wren partition's image storage directory.
   * `cd /mnt/WREN/boot/images`
