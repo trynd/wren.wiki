@@ -35,7 +35,7 @@ To keep things simple, this installation guide will assume Wren is being install
   * You can keep your virtual disks around in case you want to test with them.
   * One caveat: If you decide to use external media (you should), some virtualization suites take a bit of work to boot from external media.
 
-3. The Ubuntu LiveCD does not presently support creating loop devices, which are required to use the Wren builder (*wrender*).
+3. ~~The Ubuntu LiveCD does not properly support creating loop devices, which are required to use the Wren builder (*wrender*).~~ *(not entirely true, will be corrected in the next rewrite)*
   * Because of this, Wren cannot be built from within the LiveCD directly (more on this later).
   * If you already had a pre-built image set, a Wren device could be created directly from the LiveCD.
 
