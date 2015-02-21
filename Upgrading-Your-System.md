@@ -1,3 +1,13 @@
+**OUT OF DATE**
+
+**-- Pending Update For Version 0.2.0 --**
+
+**Wren 0.2.0 uses the `wren` control script for usage monitoring, active resizing, and saving.**
+
+**Wren 0.2.0 uses a custom Btrfs volume instead of device-mapper based LVM volumes.**
+
+-
+
 While it's not a daily operation, occasionally you'll want to upgrade your Ubuntu installation's kernel and associated packages. Normally this is a simple operation handled via `apt` and a system reboot. However, because Wren uses compressed images during the boot process, a separate copy of the *kernel* and *initramfs* images need to be stored separately. It is these copies that are referenced in Grub's configuration file and used to initiate the boot sequence.
 
 This guide will briefly cover the process of performing a package-based system and kernel upgrade, including how to manually copy and update the necessary configurations.
@@ -60,15 +70,6 @@ sudo cp /boot/initrd.img-3.13.0-32-generic /mnt/wren/00-device/boot/save/testuse
 ```
 
 **Note:** If you haven't already updated your Grub configuration file to include an entry for your save image, you can do so with Wren's `update-grub.sh` script. See [[Wren's Usage Guide|Usage]] for more details on how to use `update-grub.sh`.
-
-**Bug:** (See [issue #1](https://github.com/trynd/wren/issues/1)) At the time of this writing, the `update-grub.sh` script isn't yet smart enough to pick up on new *initramfs* images in a save directory unless there's also a matching kernel image present, so you'll have to manually update your Wren partition's Grub configuration (`boot/grub/grub.cfg`) with a path to the new *initramfs* image on the "initrd" line as follows:
-
-```
-menuentry "Wren (Load Save: testuser)" {
-    linux /boot/images/vmlinuz-3.13.0-32-generic root=LABEL=WREN wren-save=testuser
-    initrd /boot/save/testuser/initrd.img-3.13.0-32-generic
-}
-```
 
 That's it! The next time you boot up, Grub will load the *initramfs* scripts from the `initrd.img` file in your save directory.
 
